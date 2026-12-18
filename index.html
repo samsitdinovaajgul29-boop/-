@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2a">
+  <title>Работа из дома — набор курьеров</title>
+  <style>
+    :root {
+      --ink: #101b2a;
+      --ink-2: #17263a;
+      --paper: #f5f4ef;
+      --white: #fff;
+      --muted: #6f7a87;
+      --line: rgba(16, 27, 42, .12);
+      --accent: #d9f36a;
+      --accent-dark: #a9c52d;
+      --radius: 22px;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+    .topbar {
+      position: relative; z-index: 2;
+      background: var(--ink); color: var(--white);
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .nav {
+      min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 750; letter-spacing: -.03em; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 11px; background: var(--accent);
+      display: grid; place-items: center; color: var(--ink); font-weight: 900; font-size: 17px;
+    }
+    .brand small { display: block; color: #aab4c0; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; margin-top: 2px; }
+    .navlinks { display: flex; gap: 26px; align-items: center; }
+    .navlinks a { color: #d6dbe1; text-decoration: none; font-size: 13px; transition: color .2s; }
+    .navlinks a:hover { color: var(--accent); }
+    .button {
+      min-height: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 0 22px; background: var(--accent); border: 0; border-radius: 999px;
+      color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 750;
+      transition: transform .2s, background .2s; cursor: pointer;
+    }
+    .button:hover { transform: translateY(-2px); background: #e5ff80; }
+    .button.dark { background: var(--ink); color: var(--white); }
+    .button.dark:hover { background: #263850; }
+    .hero {
+      color: var(--white); background:
+        radial-gradient(ellipse at 82% 16%, rgba(217,243,106,.16), transparent 31%),
+        linear-gradient(125deg, #101b2a 0%, #142338 58%, #1b2d42 100%);
+      padding: 80px 0 88px; overflow: hidden;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 54px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; color: var(--accent);
+      text-transform: uppercase; letter-spacing: .14em; font-size: 11px; font-weight: 750;
+    }
+    .eyebrow:before { content: ""; width: 24px; height: 1px; background: currentColor; }
+    h1 { margin: 22px 0 18px; max-width: 730px; font-size: clamp(38px, 5.2vw, 66px); line-height: 1.04; letter-spacing: -.055em; font-weight: 720; }
+    .hero-copy { color: #c4ccd5; font-size: 17px; line-height: 1.65; max-width: 580px; margin: 0 0 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .hero-note { font-size: 12px; color: #a9b3bf; margin-top: 17px; }
+    .hero-visual {
+      position: relative; min-height: 365px; display: flex; align-items: center; justify-content: center;
+    }
+    .orbit {
+      position: absolute; width: min(100%, 410px); aspect-ratio: 1; border: 1px solid rgba(217,243,106,.22);
+      border-radius: 50%; transform: rotate(-18deg);
+    }
+    .orbit:before, .orbit:after { content:""; position:absolute; border:1px solid rgba(255,255,255,.10); border-radius:50%; inset: 10%; }
+    .orbit:after { inset: 21%; }
+    .earn-card {
+      position: relative; width: min(100%, 360px); padding: 30px; border-radius: 26px;
+      background: linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.055));
+      border: 1px solid rgba(255,255,255,.22); box-shadow: 0 30px 90px rgba(0,0,0,.25);
+      backdrop-filter: blur(14px); transform: rotate(2deg);
+    }
+    .card-top { display:flex; align-items:center; justify-content:space-between; color:#c7d0da; font-size:12px; }
+    .dot { width:8px; height:8px; background:var(--accent); border-radius:50%; box-shadow:0 0 0 5px rgba(217,243,106,.12); }
+    .amount { font-size: clamp(42px, 6vw, 64px); letter-spacing:-.06em; font-weight:760; margin: 28px 0 4px; }
+    .amount span { color:var(--accent); }
+    .card-caption { color:#c2cbd5; font-size:14px; }
+    .card-divider { height:1px; background:rgba(255,255,255,.14); margin:24px 0 18px; }
+    .card-foot { display:flex; justify-content:space-between; gap:12px; font-size:12px; color:#b8c2ce; }
+    .floating-tag { position:absolute; right:-4px; bottom:25px; background:var(--accent); color:var(--ink); padding:13px 16px; border-radius:14px; font-size:12px; font-weight:750; box-shadow:0 12px 30px rgba(0,0,0,.2); }
+    section { padding: 88px 0; }
+    .section-head { max-width: 670px; margin-bottom: 38px; }
+    .kicker { color:#788592; text-transform:uppercase; letter-spacing:.14em; font-size:11px; font-weight:750; }
+    h2 { margin:12px 0 14px; font-size:clamp(30px, 4vw, 46px); line-height:1.1; letter-spacing:-.045em; }
+    .section-head p, .body-copy { color:var(--muted); line-height:1.7; font-size:15px; margin:0; }
+    .intro-grid { display:grid; grid-template-columns: .85fr 1.15fr; gap:60px; align-items:start; }
+    .intro-side { padding:26px; border-left:3px solid var(--accent-dark); background:#eeeee7; border-radius:0 16px 16px 0; }
+    .intro-side strong { display:block; font-size:16px; line-height:1.5; }
+    .intro-side span { display:block; margin-top:10px; color:var(--muted); font-size:13px; line-height:1.6; }
+    .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+    .step { min-height:220px; padding:24px; border:1px solid var(--line); border-radius:var(--radius); background:rgba(255,255,255,.62); }
+    .step-num { width:39px; height:39px; display:grid; place-items:center; border-radius:50%; background:var(--ink); color:var(--accent); font-size:13px; font-weight:800; }
+    .step h3 { font-size:18px; margin:28px 0 9px; letter-spacing:-.025em; }
+    .step p { color:var(--muted); font-size:13px; line-height:1.6; margin:0; }
+    .benefits { background:#e9e9e1; }
+    .benefit-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+    .benefit { padding:25px; border-radius:var(--radius); background:var(--white); min-height:178px; }
+    .icon { width:42px; height:42px; display:grid; place-items:center; border-radius:13px; background:#f1f4df; color:#52651b; font-size:20px; }
+    .benefit h3 { margin:19px 0 7px; font-size:16px; letter-spacing:-.02em; }
+    .benefit p { margin:0; color:var(--muted); font-size:13px; line-height:1.55; }
+    .audience-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .audience-card { padding:30px; border-radius:var(--radius); background:var(--white); border:1px solid var(--line); }
+    .audience-card h3 { margin:0 0 20px; font-size:22px; letter-spacing:-.035em; }
+    .pills { display:flex; flex-wrap:wrap; gap:9px; }
+    .pill { padding:10px 13px; border-radius:999px; background:#f0f1ec; color:#56616d; font-size:12px; }
+    .courier { background:var(--ink); color:var(--white); padding:38px; border-radius:28px; display:grid; grid-template-columns:1fr auto; gap:28px; align-items:center; }
+    .courier h2 { margin-top:0; }
+    .courier p { color:#bcc6d1; max-width:660px; font-size:14px; line-height:1.7; margin:0; }
+    .faq { background:#e9e9e1; }
+    .faq-list { max-width:850px; }
+    details { border-bottom:1px solid rgba(16,27,42,.16); padding:19px 0; }
+    summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:20px; align-items:center; font-size:16px; font-weight:700; }
+    summary::-webkit-details-marker { display:none; }
+    summary:after { content:"+"; color:#657923; font-size:24px; font-weight:400; }
+    details[open] summary:after { content:"−"; }
+    details p { margin:12px 42px 0 0; color:var(--muted); font-size:14px; line-height:1.7; }
+    .final { padding:82px 0; }
+    .final-box { background:var(--accent); border-radius:28px; padding:48px; display:flex; align-items:center; justify-content:space-between; gap:30px; }
+    .final-box h2 { max-width:650px; margin:0; }
+    .final-box p { margin:12px 0 0; color:#46521f; line-height:1.6; font-size:14px; }
+    footer { background:var(--ink); color:var(--white); padding:30px 0; }
+    .footer-row { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .footer-note { color:#aeb8c3; font-size:12px; line-height:1.5; }
+    .footer-link { color:var(--accent); text-decoration:none; font-size:13px; font-weight:700; }
+    .legal { color:#9ca8b5; font-size:11px; line-height:1.6; margin-top:18px; max-width:900px; }
+    @media (max-width: 850px) {
+      .navlinks { display:none; }
+      .hero-grid, .intro-grid { grid-template-columns:1fr; }
+      .hero { padding:60px 0 64px; }
+      .hero-visual { min-height:330px; }
+      .steps, .benefit-grid { grid-template-columns:repeat(2,1fr); }
+      .courier { grid-template-columns:1fr; }
+      .courier .button { justify-self:start; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width:min(100% - 32px, var(--max)); }
+      .nav { min-height:66px; }
+      .nav .button { min-height:43px; padding:0 15px; font-size:12px; }
+      .brand { font-size:14px; }
+      .hero { padding:49px 0 45px; }
+      h1 { font-size:40px; }
+      .hero-copy { font-size:15px; }
+      .hero-visual { min-height:285px; }
+      .earn-card { padding:23px; }
+      .floating-tag { right:0; bottom:8px; }
+      section { padding:65px 0; }
+      .steps, .benefit-grid, .audience-grid { grid-template-columns:1fr; }
+      .step { min-height:unset; }
+      .step h3 { margin-top:20px; }
+      .courier { padding:26px; }
+      .final { padding:60px 0; }
+      .final-box { padding:30px 24px; align-items:flex-start; flex-direction:column; }
+      .footer-row { align-items:flex-start; flex-direction:column; }
+    }
+    @media (max-width: 380px) {
+      .wrap { width:calc(100% - 28px); }
+      h1 { font-size:36px; }
+      .hero-actions .button { width:100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="На главную">
+        <span class="brand-mark">S</span>
+        <span>Команда подбора<small>работа и возможности</small></span>
+      </a>
+      <nav class="navlinks" aria-label="Основная навигация">
+        <a href="#about">О работе</a>
+        <a href="#steps">Как начать</a>
+        <a href="#benefits">Условия</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <a class="button" href="https://t.me/StaffCash" target="_blank" rel="noopener">Написать менеджеру <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Удалённая работа</span>
+          <h1>Работайте из дома и зарабатывайте на привлечении курьеров</h1>
+          <p class="hero-copy">Бесплатное обучение, официальное оформление и свободный график. Опыт в подборе не обязателен — расскажем, с чего начать.</p>
+          <div class="hero-actions">
+            <a class="button" href="https://t.me/StaffCash" target="_blank" rel="noopener">Узнать подробнее <span aria-hidden="true">↗</span></a>
+            <a class="button dark" href="#about">Как устроена работа</a>
+          </div>
+          <p class="hero-note">Обсудите условия и порядок выплат с менеджером до начала работы.</p>
+        </div>
+        <div class="hero-visual" aria-label="Информация о вознаграждении">
+          <div class="orbit"></div>
+          <div class="earn-card">
+            <div class="card-top"><span>Вознаграждение за результат</span><span class="dot"></span></div>
+            <div class="amount">до <span>42 000 ₽</span></div>
+            <div class="card-caption">за одного привлечённого курьера</div>
+            <div class="card-divider"></div>
+            <div class="card-foot"><span>Условия уточняйте у менеджера</span><span>↗</span></div>
+          </div>
+          <div class="floating-tag">Удалённо · гибкий график</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap intro-grid">
+        <div class="section-head">
+          <span class="kicker">О работе</span>
+          <h2>Помогайте курьерам найти работу</h2>
+          <p>Это удалённая работа, связанная с подбором людей в курьерскую службу.</p>
+        </div>
+        <div>
+          <p class="body-copy">Компания набирает курьеров для доставки. Ваша задача — рассказывать кандидатам о вакансии, отвечать на первые вопросы и помогать им пройти путь от интереса до выхода на работу.</p>
+          <p class="body-copy" style="margin-top:16px">За результат предусмотрено вознаграждение. Размер и условия выплаты зависят от правил программы и результата привлечения кандидата — их можно заранее обсудить с менеджером.</p>
+          <div class="intro-side" style="margin-top:24px">
+            <strong>Не нужно самостоятельно разбираться во всём с нуля.</strong>
+            <span>Обучение бесплатное: вам объяснят процесс, дадут материалы и подскажут, как общаться с кандидатами.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="steps" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Старт без сложностей</span>
+          <h2>Как это работает</h2>
+          <p>Четыре понятных шага — от первого сообщения до выплат.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><div class="step-num">01</div><h3>Оставляете заявку</h3><p>Напишите менеджеру в Telegram, чтобы узнать подробности и условия.</p></article>
+          <article class="step"><div class="step-num">02</div><h3>Проходите обучение</h3><p>Бесплатно знакомитесь с процессом, материалами и ответами на частые вопросы.</p></article>
+          <article class="step"><div class="step-num">03</div><h3>Находите кандидатов</h3><p>Рассказываете о вакансии и помогаете заинтересованным курьерам связаться с компанией.</p></article>
+          <article class="step"><div class="step-num">04</div><h3>Получаете выплаты</h3><p>Вознаграждение начисляется по условиям программы. Детали уточните до старта.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits" id="benefits">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Условия</span>
+          <h2>Что вы получаете</h2>
+          <p>Формат, который можно встроить в свой ритм жизни.</p>
+        </div>
+        <div class="benefit-grid">
+          <article class="benefit"><div class="icon" aria-hidden="true">✳</div><h3>Бесплатное обучение</h3><p>Обучение и стартовые материалы предоставляются без оплаты.</p></article>
+          <article class="benefit"><div class="icon" aria-hidden="true">✓</div><h3>Официальное оформление</h3><p>Формат оформления и необходимые документы обсудите с менеджером.</p></article>
+          <article class="benefit"><div class="icon" aria-hidden="true">⌂</div><h3>Работа из дома</h3><p>Работайте удалённо — нужен телефон или компьютер и доступ в интернет.</p></article>
+          <article class="benefit"><div class="icon" aria-hidden="true">◷</div><h3>Свободный график</h3><p>Планируйте время самостоятельно и совмещайте с другими делами.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Кому подойдёт</span>
+          <h2>Можно начать без опыта</h2>
+          <p>Важнее готовность общаться с людьми и разбираться в процессе.</p>
+        </div>
+        <div class="audience-grid">
+          <article class="audience-card">
+            <h3>Если вы ищете удалённую работу</h3>
+            <div class="pills">
+              <span class="pill">Мамам в декрете</span><span class="pill">Студентам</span>
+              <span class="pill">Для подработки</span><span class="pill">Тем, кто меняет офис</span>
+              <span class="pill">Без опыта в подборе</span>
+            </div>
+          </article>
+          <article class="audience-card">
+            <h3>Если хотите гибкий формат</h3>
+            <div class="pills">
+              <span class="pill">Работа из дома</span><span class="pill">Свободный график</span>
+              <span class="pill">Обучение на старте</span><span class="pill">Понятные шаги</span>
+              <span class="pill">Поддержка менеджера</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap courier">
+        <div>
+          <span class="eyebrow">Для кандидатов</span>
+          <h2>Ищете работу курьером?</h2>
+          <p>Напишите менеджеру — он расскажет о доступных вакансиях, территории работы, графике, оплате и требованиях. Условия зависят от конкретного предложения.</p>
+        </div>
+        <a class="button" href="https://t.me/StaffCash" target="_blank" rel="noopener">Уточнить вакансии <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Частые вопросы</span>
+          <h2>Перед тем как начать</h2>
+        </div>
+        <div class="faq-list">
+          <details><summary>Нужен ли опыт?</summary><p>Опыт в подборе не обязателен. На старте предусмотрено бесплатное обучение и материалы по процессу.</p></details>
+          <details><summary>Это бесплатно?</summary><p>Обучение бесплатное. Не переводите деньги за трудоустройство или доступ к вакансии; если вам предлагают оплату, сначала уточните это у официального представителя компании.</p></details>
+          <details><summary>Какое оформление?</summary><p>Предусмотрено официальное оформление. Конкретный формат, документы и порядок взаимодействия менеджер объяснит до начала работы.</p></details>
+          <details><summary>Можно ли совмещать?</summary><p>Да, формат предполагает удалённую работу и свободный график. Объём задач и ожидания по занятости лучше заранее обсудить с менеджером.</p></details>
+          <details><summary>Какой график?</summary><p>График свободный. Вы планируете время самостоятельно, а детали по рабочему процессу и доступности менеджер расскажет при общении.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final">
+      <div class="wrap">
+        <div class="final-box">
+          <div>
+            <h2>Оставьте заявку — расскажем, как всё устроено</h2>
+            <p>Напишите менеджеру в Telegram, чтобы узнать условия, порядок обучения и выплат.</p>
+          </div>
+          <a class="button dark" href="https://t.me/StaffCash" target="_blank" rel="noopener">Написать в Telegram <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-row">
+        <div class="brand"><span class="brand-mark">S</span><span>Команда подбора<small>работа и возможности</small></span></div>
+        <div class="footer-note">Связь с менеджером<br><a class="footer-link" href="https://t.me/StaffCash" target="_blank" rel="noopener">Telegram ↗</a></div>
+      </div>
+      <p class="legal">Указанный размер вознаграждения «до 42 000 ₽ за одного курьера» не является гарантированным доходом. Фактические условия начисления и выплаты зависят от правил программы и результата привлечения кандидата; уточните их у менеджера до начала работы.</p>
+    </div>
+  </footer>
+</body>
+</html>
